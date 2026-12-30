@@ -22,3 +22,10 @@ function mostrar(id, numero) {
 
 actualizar();
 setInterval(actualizar, 1000);
+
+const entrada = document.getElementById("entrada");
+
+entrada.addEventListener("click", () => {
+  entrada.classList.add("oculta");
+  document.body.classList.add("adentro");
+});
