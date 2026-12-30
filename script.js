@@ -1,7 +1,7 @@
 const estreno = new Date("2027-12-17T00:00:00-03:00");
 
 function actualizar() {
-  const falta = estreno - new Date(); // en milisegundos
+  const falta = estreno - new Date();
 
   if (falta <= 0) {
     document.getElementById("contador").hidden = true;
@@ -9,7 +9,7 @@ function actualizar() {
     return;
   }
 
-  const total = Math.floor(falta / 1000); // en segundos
+  const total = Math.floor(falta / 1000);
   mostrar("dias", Math.floor(total / 86400));
   mostrar("horas", Math.floor(total / 3600) % 24);
   mostrar("minutos", Math.floor(total / 60) % 60);
