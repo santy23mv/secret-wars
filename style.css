@@ -3,17 +3,58 @@
 
 body {
   min-height: 100vh;
-  display: grid;
-  place-items: center;
-  background: #050805;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  overflow-x: hidden;
+  background: #000;
   color: #e8efe8;
   font-family: system-ui, sans-serif;
   text-align: center;
-  padding: 16px;
 }
 
-h1 { font-size: clamp(1.4rem, 5vw, 3rem); margin-bottom: 24px; }
+/* Compu: Doom cubre toda la pantalla */
+.fondo {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 56% 40%;
+  z-index: -1;
+}
 
-.contador { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.contador span { display: block; font-size: clamp(2rem, 10vw, 6rem); color: #4dff6a; font-variant-numeric: tabular-nums; }
+main {
+  width: 100%;
+  padding: 80px 16px 24px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85) 35%, #000);
+}
+
+h1 { font-size: clamp(1.2rem, 4vw, 2.5rem); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+
+.contador { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 700px; margin: 0 auto; }
+.contador span { display: block; font-size: clamp(2.2rem, 9vw, 5rem); color: #4dff6a; text-shadow: 0 0 20px rgba(77, 255, 106, 0.6); font-variant-numeric: tabular-nums; }
 .contador small { text-transform: uppercase; font-size: 0.7rem; }
+
+.credito { margin-top: 16px; font-size: 0.7rem; opacity: 0.6; }
+
+/* Celu en vertical: Doom arriba, contador abajo */
+@media (orientation: portrait) {
+  body { justify-content: center; }
+
+  .fondo {
+    position: static;
+    width: 180vw;
+    height: auto;
+    max-width: none;
+    align-self: flex-start;
+    margin-left: -51vw;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+    mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
+  }
+
+  main { padding-top: 24px; background: none; }
+}
