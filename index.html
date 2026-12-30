@@ -1,13 +1,22 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Secret Wars</title>
-  <link rel="stylesheet" href="estilos.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Wars — Contador</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Faltan <span id="dias"></span> días</h1>
-  <script src="contador.js"></script>
+  <main>
+    <h1>Welcome to Battleworld</h1>
+    <div class="contador" id="contador">
+      <div><span id="dias">0</span><small>Días</small></div>
+      <div><span id="horas">00</span><small>Horas</small></div>
+      <div><span id="minutos">00</span><small>Minutos</small></div>
+      <div><span id="segundos">00</span><small>Segundos</small></div>
+    </div>
+    <p id="final" hidden>Hoy se estrena Avengers: Secret Wars</p>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>
