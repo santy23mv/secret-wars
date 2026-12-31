@@ -77,3 +77,12 @@ h1 { font-size: clamp(1.2rem, 4vw, 2.5rem); letter-spacing: 0.15em; text-transfo
 .entrada.oculta { opacity: 0; visibility: hidden; }
 main { opacity: 0; transition: opacity 1s 0.4s; }
 .adentro main { opacity: 1; }
+
+/* Partículas y botón de sonido */
+#particulas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.sonido { position: fixed; top: 16px; right: 16px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #4dff6a; background: rgba(0, 0, 0, 0.6); font-size: 1.2rem; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ojo { animation: none; }
+  #particulas { display: none; }
+}
