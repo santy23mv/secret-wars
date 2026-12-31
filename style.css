@@ -17,11 +17,12 @@ body {
 
 /* Compu: la escena (imagen + ojos) cubre toda la pantalla */
 .escena {
-  --ancho: max(100vw, 100vh * 1672 / 941);
+  /* 0.557 = dónde está el centro de la máscara dentro de la imagen */
+  --ancho: max(114vw, 100vh * 1672 / 941);
   position: fixed;
   width: var(--ancho);
   aspect-ratio: 1672 / 941;
-  left: calc((100vw - var(--ancho)) * 0.56);
+  left: calc(50vw - var(--ancho) * 0.557);
   top: calc((100vh - var(--ancho) * 941 / 1672) * 0.4);
   z-index: -1;
 }
@@ -61,22 +62,14 @@ h1 { font-size: clamp(1.2rem, 4vw, 2.5rem); letter-spacing: 0.15em; text-transfo
 
 /* Celu en vertical: Doom arriba, contador abajo */
 @media (orientation: portrait) {
-  body { justify-content: center; }
-
   .escena {
-    position: relative;
-    left: 0;
-    top: 0;
-    flex-shrink: 0;
-    width: 180vw;
-    align-self: flex-start;
-    margin-left: -50vw;
-    z-index: 0;
+    --ancho: 160vw;
+    top: calc(40vh - var(--ancho) * 941 / 1672 / 2);
     -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
     mask-image: linear-gradient(transparent, #000 15%, #000 75%, transparent);
   }
 
-  main { padding-top: 24px; background: none; }
+  main { padding-bottom: 12svh; background: none; }
 }
 
 /* Pantalla de entrada */
